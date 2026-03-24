@@ -115,7 +115,7 @@ class ImageReward(nn.Module):
         elif isinstance(image, str) and os.path.isfile(image):
             pil_image = Image.open(image)
         else:
-            raise TypeError(r'This image parameter type has not been supportted yet. Please pass PIL.Image or file path str.')
+            raise TypeError(r'This image parameter type has not been supported yet. Please pass PIL.Image or file path str.')
             
         image = self.preprocess(pil_image).unsqueeze(0).to(self.device)
         image_embeds = self.blip.visual_encoder(image)
@@ -149,7 +149,7 @@ class ImageReward(nn.Module):
                 if os.path.isfile(generation):
                     pil_image = Image.open(generation)
             else:
-                raise TypeError(r'This image parameter type has not been supportted yet. Please pass PIL.Image or file path str.')
+                raise TypeError(r'This image parameter type has not been supported yet. Please pass PIL.Image or file path str.')
             image = self.preprocess(pil_image).unsqueeze(0).to(self.device)
             image_embeds = self.blip.visual_encoder(image)
             
